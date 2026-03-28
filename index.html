@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Salon 3 — Canton, Ohio Aveda Concept Salon</title>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root{--forest:#1F3B2B;--dark-forest:#152A1F;--mid-forest:#2E5540;--moss:#4A7A5A;--light-green:#E8F2EA;--cream:#FAFAF7;--warm-white:#F5F3EE;--gold:#C8A96A;--text:#1F3B2B;--mid:#6B8070;--border:rgba(31,59,43,0.1);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--text);font-family:'Lato',sans-serif;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--cream);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:72px;}
+.nl{font-family:'Tenor Sans',sans-serif;font-size:1.4rem;letter-spacing:4px;text-transform:uppercase;color:var(--forest);text-decoration:none;}
+.nl span{color:var(--moss);}
+.nav-links{display:flex;gap:40px;list-style:none;align-items:center;}
+.nav-links a{font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--forest);}
+.nc{background:var(--forest)!important;color:var(--cream)!important;padding:11px 28px;letter-spacing:2px;transition:background 0.2s!important;}
+.nc:hover{background:var(--dark-forest)!important;}
+
+.hero{min-height:100vh;padding-top:72px;background:var(--forest);display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+/* Botanical line art bg */
+.hero-botanical{position:absolute;right:0;bottom:0;width:50%;height:100%;opacity:0.05;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'%3E%3Cpath d='M200 580 Q200 400 100 200 Q150 350 200 300 Q250 350 300 200 Q200 400 200 580Z' fill='white'/%3E%3Cpath d='M200 300 Q100 150 50 50' stroke='white' stroke-width='2' fill='none'/%3E%3Cpath d='M200 300 Q300 150 350 50' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E");}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 60px;position:relative;z-index:2;}
+.aveda-tag{display:inline-flex;align-items:center;gap:8px;font-size:0.68rem;font-weight:700;letter-spacing:6px;text-transform:uppercase;color:rgba(200,169,106,0.8);margin-bottom:28px;opacity:0;animation:fu 0.6s 0.1s forwards;}
+h1{font-family:'Tenor Sans',sans-serif;font-size:clamp(3rem,5.5vw,5.5rem);line-height:1.05;color:var(--cream);margin-bottom:20px;letter-spacing:1px;opacity:0;animation:fu 0.6s 0.2s forwards;}
+h1 .gold{color:var(--gold);}
+.sub{font-size:0.95rem;font-style:italic;color:rgba(250,250,247,0.55);margin-bottom:32px;letter-spacing:0.5px;opacity:0;animation:fu 0.6s 0.32s forwards;}
+.desc{font-size:0.92rem;font-weight:300;line-height:1.9;color:rgba(250,250,247,0.65);max-width:420px;margin-bottom:48px;opacity:0;animation:fu 0.6s 0.44s forwards;}
+.btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fu 0.6s 0.56s forwards;}
+.bg2{display:inline-block;background:var(--gold);color:var(--forest);font-size:0.78rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-decoration:none;padding:15px 36px;transition:background 0.2s,transform 0.2s;}
+.bg2:hover{background:#B8993A;transform:translateY(-2px);}
+.bw{display:inline-block;background:transparent;color:rgba(250,250,247,0.7);font-size:0.78rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-decoration:none;padding:15px 36px;border:1px solid rgba(250,250,247,0.2);transition:border-color 0.2s,color 0.2s;}
+.bw:hover{border-color:rgba(250,250,247,0.5);color:var(--cream);}
+.hero-right{background:var(--mid-forest);display:flex;flex-direction:column;justify-content:center;padding:80px 56px;position:relative;z-index:2;opacity:0;animation:fi 0.8s 0.4s forwards;}
+.hr-tag{font-size:0.65rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(200,169,106,0.6);margin-bottom:24px;}
+.rating-big{font-family:'Tenor Sans',sans-serif;font-size:5rem;color:var(--cream);line-height:1;}
+.r-stars{color:var(--gold);font-size:1rem;letter-spacing:3px;margin-bottom:6px;}
+.r-count{font-size:0.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(250,250,247,0.35);margin-bottom:36px;}
+.svc-list{display:flex;flex-direction:column;gap:0;}
+.sl{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(250,250,247,0.08);}
+.sl:last-child{border-bottom:none;}
+.sl-line{width:24px;height:1px;background:var(--gold);flex-shrink:0;}
+.sl-name{font-size:0.85rem;font-weight:400;letter-spacing:0.5px;color:rgba(250,250,247,0.75);}
+.aveda-note{margin-top:28px;background:rgba(200,169,106,0.1);border:1px solid rgba(200,169,106,0.2);padding:16px 20px;display:flex;align-items:center;gap:12px;}
+.an-leaf{font-size:1.1rem;}
+.an-text{font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);}
+
+.divider-strip{background:var(--cream);padding:32px 60px;border-bottom:1px solid var(--border);}
+.ds-inner{max-width:1100px;margin:0 auto;display:flex;gap:60px;align-items:center;}
+.ds-item{text-align:center;flex:1;}
+.ds-num{font-family:'Tenor Sans',sans-serif;font-size:2rem;color:var(--forest);}
+.ds-label{font-size:0.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--mid);margin-top:4px;}
+
+.services{padding:100px 60px;background:var(--warm-white);}
+.si{max-width:1100px;margin:0 auto;}
+.sk{font-size:0.68rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--moss);margin-bottom:14px;}
+.sh{font-family:'Tenor Sans',sans-serif;font-size:clamp(2rem,3.5vw,3.2rem);color:var(--forest);margin-bottom:56px;line-height:1.15;letter-spacing:1px;}
+.sh .gold{color:var(--gold);}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;}
+.sc{background:var(--cream);padding:40px 44px;display:flex;gap:24px;align-items:flex-start;border-left:3px solid transparent;transition:border-color 0.25s,background 0.25s;}
+.sc:hover{border-left-color:var(--moss);background:var(--light-green);}
+.sc-num{font-family:'Tenor Sans',sans-serif;font-size:2.5rem;color:rgba(31,59,43,0.1);line-height:1;flex-shrink:0;min-width:44px;}
+.sn{font-family:'Tenor Sans',sans-serif;font-size:1.1rem;letter-spacing:1px;color:var(--forest);margin-bottom:8px;}
+.sd{font-size:0.87rem;font-weight:300;line-height:1.75;color:var(--mid);}
+
+.about{background:var(--forest);padding:100px 60px;}
+.ai{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.al .sk{color:rgba(250,250,247,0.4);}
+.al .sh{color:var(--cream);margin-bottom:24px;}
+.at{font-size:0.92rem;font-weight:300;line-height:1.9;color:rgba(250,250,247,0.65);margin-bottom:40px;}
+.rvs{display:flex;flex-direction:column;gap:3px;}
+.rv{background:var(--mid-forest);padding:26px 32px;border-bottom:2px solid var(--gold);}
+.rs{color:var(--gold);font-size:0.85rem;letter-spacing:3px;margin-bottom:10px;}
+.rt{font-size:0.87rem;font-weight:300;font-style:italic;line-height:1.75;color:rgba(250,250,247,0.8);margin-bottom:10px;}
+.ra{font-size:0.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(200,169,106,0.6);}
+
+.hours{padding:100px 60px;background:var(--cream);}
+.hi{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+.hr{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--border);}
+.hd{font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mid);}
+.ht{font-family:'Tenor Sans',sans-serif;font-size:0.95rem;color:var(--forest);}
+.ht.cl{color:rgba(107,128,112,0.3);font-family:'Lato',sans-serif;font-style:italic;font-weight:300;}
+.cb{background:var(--light-green);border:1px solid var(--border);padding:20px 24px;margin-bottom:10px;}
+.cl2{font-size:0.65rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--moss);margin-bottom:6px;}
+.cv{font-family:'Tenor Sans',sans-serif;font-size:1rem;color:var(--forest);}
+.cv a{color:inherit;text-decoration:none;}
+.cv a:hover{color:var(--moss);}
+
+.cta{background:var(--dark-forest);padding:90px 60px;text-align:center;position:relative;overflow:hidden;}
+.cta::before{content:'SALON 3';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Tenor Sans',sans-serif;font-size:14rem;color:rgba(255,255,255,0.03);white-space:nowrap;letter-spacing:8px;pointer-events:none;}
+.cp{font-size:0.68rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(200,169,106,0.6);margin-bottom:18px;position:relative;z-index:1;}
+.ch{font-family:'Tenor Sans',sans-serif;font-size:clamp(2.2rem,4.5vw,4.5rem);color:var(--cream);line-height:1.1;margin-bottom:14px;position:relative;z-index:1;letter-spacing:2px;}
+.cs{font-size:0.92rem;font-weight:300;color:rgba(250,250,247,0.5);margin-bottom:40px;position:relative;z-index:1;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.8;}
+
+footer{background:var(--dark-forest);border-top:1px solid rgba(200,169,106,0.15);padding:32px 60px;display:flex;align-items:center;justify-content:space-between;}
+.fl{font-family:'Tenor Sans',sans-serif;font-size:1.1rem;letter-spacing:3px;text-transform:uppercase;color:var(--cream);}
+.fl span{color:var(--gold);}
+.fc{font-size:0.72rem;color:rgba(250,250,247,0.2);letter-spacing:1px;}
+.fa{font-size:0.8rem;color:rgba(250,250,247,0.3);text-align:right;line-height:1.7;font-weight:300;}
+@keyframes fu{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fi{from{opacity:0;}to{opacity:1;}}
+@media(max-width:900px){nav{padding:0 20px;}.nav-links{display:none;}.hero{grid-template-columns:1fr;}.hero-right{display:none;}.hero-left{padding:60px 20px;}.divider-strip{padding:28px 20px;}.ds-inner{gap:24px;}.services,.about,.hours,.cta{padding:80px 20px;}.sg{grid-template-columns:1fr;}.ai{grid-template-columns:1fr;}.hi{grid-template-columns:1fr;}footer{flex-direction:column;gap:14px;text-align:center;padding:28px 20px;}.fa{text-align:center;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="nl">Salon <span>3</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="tel:3304532344" class="nc">Book Now</a></li>
+  </ul>
+</nav>
+<section class="hero" id="home">
+  <div class="hero-botanical"></div>
+  <div class="hero-left">
+    <div class="aveda-tag">✦ Aveda Concept Salon · Canton, Ohio</div>
+    <h1>Hair Done<br><span class="gold">Right.</span><br>Every Time.</h1>
+    <p class="sub">Color. Cut. Style. Experience.</p>
+    <p class="desc">Salon 3 is Canton's Aveda concept salon — where premium products, highly skilled stylists, and a genuine commitment to getting it right combine for a salon experience you'll actually look forward to.</p>
+    <div class="btns">
+      <a href="tel:3304532344" class="bg2">✂ Book: (330) 453-2344</a>
+      <a href="#services" class="bw">Our Services →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hr-tag">Client Satisfaction</div>
+    <div class="rating-big">4.8</div>
+    <div class="r-stars">★★★★★</div>
+    <div class="r-count">117 Google Reviews</div>
+    <div class="svc-list">
+      <div class="sl"><div class="sl-line"></div><div class="sl-name">Color & Highlights</div></div>
+      <div class="sl"><div class="sl-line"></div><div class="sl-name">Cuts & Styling</div></div>
+      <div class="sl"><div class="sl-line"></div><div class="sl-name">Balayage & Ombre</div></div>
+      <div class="sl"><div class="sl-line"></div><div class="sl-name">Facial Waxing</div></div>
+      <div class="sl"><div class="sl-line"></div><div class="sl-name">Makeup Application</div></div>
+    </div>
+    <div class="aveda-note">
+      <div class="an-leaf">🌿</div>
+      <div class="an-text">Aveda Certified Salon</div>
+    </div>
+  </div>
+</section>
+<div class="divider-strip">
+  <div class="ds-inner">
+    <div class="ds-item"><div class="ds-num">4.8★</div><div class="ds-label">Google Rating</div></div>
+    <div class="ds-item"><div class="ds-num">117+</div><div class="ds-label">Reviews</div></div>
+    <div class="ds-item"><div class="ds-num">9</div><div class="ds-label">Expert Stylists</div></div>
+    <div class="ds-item"><div class="ds-num">Aveda</div><div class="ds-label">Certified Products</div></div>
+  </div>
+</div>
+<section class="services" id="services">
+  <div class="si">
+    <div class="sk">What We Do</div>
+    <h2 class="sh">Premium Services,<br><span class="gold">Premium Results.</span></h2>
+    <div class="sg">
+      <div class="sc"><div class="sc-num">01</div><div><div class="sn">Color & Highlights</div><p class="sd">From single-process color to full foil highlights, Salon 3's color specialists use Aveda's premium color line for rich, lasting results that keep your hair healthy.</p></div></div>
+      <div class="sc"><div class="sc-num">02</div><div><div class="sn">Cuts & Styling</div><p class="sd">Whatever look you're going for — a clean trim, a complete transformation, or a style for a special occasion — we listen first and cut second.</p></div></div>
+      <div class="sc"><div class="sc-num">03</div><div><div class="sn">Balayage & Ombre</div><p class="sd">Salon 3 specializes in hair color — balayage and ombre are some of our most requested services. Natural, sun-kissed results that are uniquely yours.</p></div></div>
+      <div class="sc"><div class="sc-num">04</div><div><div class="sn">Gray Blending</div><p class="sd">Transition to gray gracefully, or cover it completely — we have the technique and Aveda products to handle gray hair beautifully at any stage.</p></div></div>
+      <div class="sc"><div class="sc-num">05</div><div><div class="sn">Facial Waxing</div><p class="sd">Quick, precise facial waxing services that keep your look polished between visits. Brows, lip, chin — done right every time.</p></div></div>
+      <div class="sc"><div class="sc-num">06</div><div><div class="sn">Makeup Application</div><p class="sd">Special occasion makeup done by skilled stylists who understand balance, proportion, and what makes each face unique. Look your absolute best.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="about" id="about">
+  <div class="ai">
+    <div class="al">
+      <div class="sk">The Salon</div>
+      <h2 class="sh">Where Canton <span class="gold">Gets It Right.</span></h2>
+      <p class="at">With nine highly experienced stylists, Aveda-certified products, and a comfortable, inviting space, Salon 3 is the salon people switch to and never leave. Conveniently located on Fulton Drive with ample parking, every visit is efficient, professional, and leaves you feeling exactly how you hoped. First-timers become regulars. That's the Salon 3 difference.</p>
+      <a href="tel:3304532344" class="bg2">✂ Call (330) 453-2344</a>
+    </div>
+    <div class="rvs">
+      <div class="rv"><div class="rs">★★★★★</div><p class="rt">"I saw Lee for the first time today — wash, cut and style in less than an hour. Turned out amazing!! Very glad I made the call and I will be back."</p><div class="ra">— Verified Google Review</div></div>
+      <div class="rv"><div class="rs">★★★★★</div><p class="rt">"THANK YOU LEE! I received a bad cut from somewhere else and Lee saved the day. Definitely recommend and will be back. This is THE salon."</p><div class="ra">— Verified Google Review</div></div>
+      <div class="rv"><div class="rs">★★★★★</div><p class="rt">"Nine highly experienced stylists — no shortage of talent. The atmosphere is inviting and comfortable. The front desk is friendly from the moment you step in. Ample parking too!"</p><div class="ra">— Verified Google Review</div></div>
+    </div>
+  </div>
+</section>
+<section class="hours" id="hours">
+  <div class="hi">
+    <div>
+      <div class="sk">Visit Us</div>
+      <h2 class="sh" style="margin-bottom:32px;">Hours &<br><span class="gold">Location</span></h2>
+      <div class="hr"><span class="hd">Monday</span><span class="ht cl">Closed</span></div>
+      <div class="hr"><span class="hd">Tuesday</span><span class="ht">9:00 AM – 7:00 PM</span></div>
+      <div class="hr"><span class="hd">Wednesday</span><span class="ht">9:00 AM – 7:00 PM</span></div>
+      <div class="hr"><span class="hd">Thursday</span><span class="ht">9:00 AM – 7:00 PM</span></div>
+      <div class="hr"><span class="hd">Friday</span><span class="ht">9:00 AM – 7:00 PM</span></div>
+      <div class="hr"><span class="hd">Saturday</span><span class="ht">9:00 AM – 7:00 PM</span></div>
+      <div class="hr"><span class="hd">Sunday</span><span class="ht cl">Closed</span></div>
+    </div>
+    <div>
+      <div class="sk">Book Your Appointment</div>
+      <h2 class="sh" style="margin-bottom:32px;">Come <span class="gold">See Us</span></h2>
+      <div class="cb"><div class="cl2">Phone</div><div class="cv"><a href="tel:3304532344">(330) 453-2344</a></div></div>
+      <div class="cb"><div class="cl2">Address</div><div class="cv"><a href="https://maps.google.com/?q=2719+Fulton+Dr+NW,+Canton+OH+44718" target="_blank">2719 Fulton Dr NW<br>Canton, OH 44718</a></div></div>
+      <div class="cb"><div class="cl2">Google Rating</div><div class="cv">4.8 Stars · 117+ Reviews</div></div>
+      <a href="tel:3304532344" class="bg2" style="display:block;text-align:center;margin-top:12px;">✂ Call to Book →</a>
+    </div>
+  </div>
+</section>
+<section class="cta">
+  <div class="cp">Aveda Concept Salon · Canton, Ohio</div>
+  <h2 class="ch">Book Your<br>Appointment Today.</h2>
+  <p class="cs">Nine skilled stylists, premium Aveda products, and a salon that actually listens. Your best hair is waiting.</p>
+  <a href="tel:3304532344" class="bg2" style="font-size:0.88rem;padding:18px 48px;">✂ (330) 453-2344</a>
+</section>
+<footer>
+  <div class="fl">Salon <span>3</span></div>
+  <div class="fc">© 2026 · Canton, Ohio · Aveda Concept Salon</div>
+  <div class="fa">2719 Fulton Dr NW<br>Canton, OH 44718</div>
+</footer>
+</body>
+</html>
